@@ -131,6 +131,12 @@
   .versus .big { display:block; font-size:21px; margin:2px 0 8px; font-variant-numeric:tabular-nums; }
   .versus ul { margin:0; padding-left:18px; font:14px/1.5 system-ui, sans-serif; }
   .versus .ref { font:12.5px/1.4 system-ui, sans-serif; color:var(--muted); margin:8px 0 0; font-style:italic; }
+  .addon { margin:16px 0 0; padding:16px 18px; border:1px dashed var(--accent); border-radius:10px; background:#fff; }
+  .addon .eyebrow { margin:0 0 6px; }
+  .addon-row { display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .addon-row > div { flex:1 1 320px; }
+  .addon-price { display:block; font-size:20px; margin:4px 0; color:var(--accent); }
+  .addon p.muted { margin:4px 0 0; font-size:14px; }
   .domain { margin:14px 0 0; padding:12px 16px; background:var(--soft); border-left:3px solid var(--accent); font-size:15px; }
   .none-opt { margin-top:10px; display:flex; }
   .none-opt .opt { padding-top:8px; padding-bottom:8px; width:100%; }
@@ -412,14 +418,21 @@
         <div class="versus" role="radiogroup" aria-label="Quién cuida el sitio">
           <label class="opt" data-opt="infra:A"><input type="radio" name="infra" value="A">
             <b>A. Lo cuido yo por usted</b><span class="big">$ 35.000 <small class="muted ui" style="font-size:13px">por mes</small></span>
-            <ul><li>Alojamiento, dominio y seguridad incluidos</li><li>Copias de respaldo y monitoreo</li><li>Hasta 2 h por mes de cambios</li><li>Usted no se ocupa de nada técnico</li></ul></label>
+            <ul><li>Alojamiento, renovación del dominio y seguridad incluidos</li><li>Copias de respaldo y monitoreo</li><li>Hasta 2 h por mes de cambios</li><li>Usted no se ocupa de nada técnico</li></ul></label>
           <label class="opt" data-opt="infra:B"><input type="radio" name="infra" value="B">
             <b>B. Queda todo en sus manos</b><span class="big">$ 80.000 <small class="muted ui" style="font-size:13px">pago único</small></span>
-            <ul><li>Entrega completa de accesos y archivos</li><li>Manual de uso y 1 h de capacitación</li><li>Sin cuota mensual conmigo</li><li>Máxima independencia</li></ul>
-            <p class="ref">Referencia, no suma: el alojamiento queda a su cargo, aprox. $ 18.000 a $ 36.000 por mes (servidor de entrada en un proveedor argentino; el precio promocional del primer período aumenta al renovar).</p></label>
+            <ul><li>Entrega completa de accesos y archivos</li><li>Manual de uso y 1 h de capacitación</li><li>Sin cuota mensual conmigo</li><li>Máxima independencia</li></ul></label>
         </div>
         <div class="none-opt"><label class="opt" data-opt="infra:none"><input type="radio" name="infra" value="none"><b>Todavía no lo he decidido</b></label></div>
         <p class="domain"><b>En ambas opciones, el dominio queda a su nombre.</b></p>
+        <div class="addon">
+          <p class="eyebrow">Adicional</p>
+          <div class="addon-row">
+            <div><b>Compra del dominio .com.ar</b><span class="addon-price">$ 25.000 <small class="muted ui">pago único</small></span>
+              <p class="muted">Elegimos juntos el nombre (por ejemplo, <i>sunombre.com.ar</i>), lo registro a su nombre en NIC Argentina con el primer año incluido y lo dejo conectado a su sitio. Si ya tiene un dominio, no lo necesita.</p></div>
+            <label class="switch"><input type="checkbox" data-k="dom"><span class="track"></span><span>Agregar a mi camino</span></label>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -488,9 +501,9 @@
   var money = function (n) { return '$ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
 
   /* ---------- Datos ---------- */
-  var PRICE = { f0:110000, f1:360000, f2:1250000, r0:180000, presencia:198000, alcance:337500, A:35000, B:80000 };
+  var PRICE = { f0:110000, f1:360000, f2:1250000, r0:180000, presencia:198000, alcance:337500, A:35000, B:80000, dom:25000 };
   var LABEL = { f0:'Paso 1 · Identidad', f1:'Paso 2 · Sitio informativo', f2:'Paso 3 · Sistema autogestionable', r0:'Redes: puesta en marcha',
-                presencia:'Plan Presencia', alcance:'Plan Alcance', A:'Cuidado del sitio (opción A)', B:'Sitio en sus manos (opción B)' };
+                presencia:'Plan Presencia', alcance:'Plan Alcance', A:'Cuidado del sitio (opción A)', B:'Sitio en sus manos (opción B)', dom:'Compra de dominio .com.ar' };
   var PRESETS = {
     simple:    { name:'Empezar simple',    s:{ f0:1, f1:1, f2:0, r0:0, plan:'none',      infra:'A' } },
     completo:  { name:'El camino completo', s:{ f0:1, f1:1, f2:1, r0:1, plan:'presencia', infra:'A' } },
@@ -595,6 +608,7 @@
     var one = steps.slice();
     if (sel.r0) one.push('r0');
     if (sel.infra === 'B') one.push('B');
+    if (sel.dom) one.push('dom');
     var oneSum = one.reduce(function (a, k) { return a + PRICE[k]; }, 0) - disc;
     var mon = [];
     if (sel.plan !== 'none') mon.push(sel.plan);
@@ -607,6 +621,7 @@
       document.querySelector('input[data-k="' + k + '"]').checked = !!sel[k];
     });
     document.querySelector('input[data-k="r0"]').checked = !!sel.r0;
+    document.querySelector('input[data-k="dom"]').checked = !!sel.dom;
     $('#branch').classList.toggle('off', !sel.r0 && sel.plan === 'none');
     $$('input[type=radio]').forEach(function (r) { r.checked = sel[r.name] === r.value; });
     $$('[data-opt]').forEach(function (l) {
@@ -629,7 +644,6 @@
     var m = '';
     mon.forEach(function (k) { m += '<div class="ln"><span>' + LABEL[k] + '</span><span>' + money(PRICE[k]) + '</span></div>'; });
     if (!mon.length) m = '<span class="hint">Sin cuotas mensuales.</span>';
-    if (sel.infra === 'B') m += '<p class="hint">Referencia, no suma: alojamiento a su cargo, aprox. $ 18.000 a $ 36.000 por mes.</p>';
     $('#mlines').innerHTML = m;
     $('#sumMensual').textContent = money(monSum);
     $('#barIni').textContent = money(oneSum); $('#barMen').textContent = money(monSum);
@@ -647,7 +661,7 @@
     var t = e.target;
     if (t.matches('input[data-k]')) {
       preset = 'custom';
-      if (t.dataset.k === 'r0') sel.r0 = t.checked ? 1 : 0; else setStep(t.dataset.k, t.checked);
+      if (t.dataset.k === 'r0' || t.dataset.k === 'dom') sel[t.dataset.k] = t.checked ? 1 : 0; else setStep(t.dataset.k, t.checked);
       render();
     } else if (t.matches('input[type=radio]')) { preset = 'custom'; sel[t.name] = t.value; render(); }
   });
