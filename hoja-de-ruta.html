@@ -416,7 +416,7 @@
           <label class="opt" data-opt="infra:B"><input type="radio" name="infra" value="B">
             <b>B. Queda todo en sus manos</b><span class="big">$ 80.000 <small class="muted ui" style="font-size:13px">pago único</small></span>
             <ul><li>Entrega completa de accesos y archivos</li><li>Manual de uso y 1 h de capacitación</li><li>Sin cuota mensual conmigo</li><li>Máxima independencia</li></ul>
-            <p class="ref">Referencia, no suma: el alojamiento queda a su cargo, aprox. $ 13.000 a $ 20.000 por mes.</p></label>
+            <p class="ref">Referencia, no suma: el alojamiento queda a su cargo, aprox. $ 18.000 a $ 36.000 por mes (servidor de entrada en un proveedor argentino; el precio promocional del primer período aumenta al renovar).</p></label>
         </div>
         <div class="none-opt"><label class="opt" data-opt="infra:none"><input type="radio" name="infra" value="none"><b>Todavía no lo he decidido</b></label></div>
         <p class="domain"><b>En ambas opciones, el dominio queda a su nombre.</b></p>
@@ -629,7 +629,7 @@
     var m = '';
     mon.forEach(function (k) { m += '<div class="ln"><span>' + LABEL[k] + '</span><span>' + money(PRICE[k]) + '</span></div>'; });
     if (!mon.length) m = '<span class="hint">Sin cuotas mensuales.</span>';
-    if (sel.infra === 'B') m += '<p class="hint">Referencia, no suma: alojamiento a su cargo, aprox. $ 13.000 a $ 20.000 por mes.</p>';
+    if (sel.infra === 'B') m += '<p class="hint">Referencia, no suma: alojamiento a su cargo, aprox. $ 18.000 a $ 36.000 por mes.</p>';
     $('#mlines').innerHTML = m;
     $('#sumMensual').textContent = money(monSum);
     $('#barIni').textContent = money(oneSum); $('#barMen').textContent = money(monSum);
