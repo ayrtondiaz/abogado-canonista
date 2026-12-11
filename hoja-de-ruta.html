@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Su camino hacia una presencia digital propia — Pbro. Sebastián Frías · Ayrton Díaz</title>
+<style>
+  :root { --ink:#1f2430; --muted:#5d6577; --line:#e3e1db; --accent:#7a5c2e; --soft:#f7f4ee; --ok:#2f6b4f; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:16px/1.6 Georgia, "Times New Roman", serif; color:var(--ink); background:#fff; }
+  a { color:var(--accent); }
+  img { max-width:100%; display:block; }
+  button { font:inherit; cursor:pointer; }
+  :focus-visible { outline:3px solid #b8892f; outline-offset:2px; }
+  .ui { font-family:system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  .brand { font:600 14px/1.3 ui-monospace, Consolas, monospace; color:var(--accent); }
+  .muted { color:var(--muted); }
+  h1, h2, h3 { font-weight:normal; margin:0; }
+  h2 { font-size:26px; line-height:1.25; }
+  .eyebrow { font:600 12px/1 system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+
+  /* Hero */
+  .hero { background:var(--soft); border-bottom:1px solid var(--line); padding:22px 0 40px; }
+  .hero .top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-bottom:2px solid var(--accent); padding-bottom:12px; font-size:13px; color:var(--muted); }
+  .hero h1 { font-size:clamp(30px, 5vw, 46px); line-height:1.15; margin:38px 0 14px; max-width:780px; }
+  .hero .promise { font-size:19px; max-width:720px; margin:0 0 14px; }
+  .hero .for { font-size:14px; color:var(--muted); margin:0 0 18px; }
+  .chip { display:inline-block; background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent); padding:9px 14px; font-size:14px; border-radius:4px; max-width:720px; }
+
+  /* Ideas */
+  .ideas { padding:44px 0 8px; }
+  .ideas-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:20px; }
+  .idea { border:1px solid var(--line); border-radius:8px; padding:20px; background:#fff; }
+  .idea svg { width:44px; height:44px; stroke:var(--accent); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .idea h3 { font-size:19px; margin:10px 0 6px; color:var(--accent); }
+  .idea p { margin:0; font-size:15px; color:var(--muted); }
+
+  /* Presets */
+  .presets { margin:36px 0 10px; padding:18px 20px; background:var(--soft); border:1px solid var(--line); border-radius:8px; }
+  .presets h2 { font-size:20px; }
+  .presets .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .preset { flex:1 1 220px; text-align:left; border:1px solid var(--accent); background:#fff; color:var(--ink); border-radius:8px; padding:10px 14px; }
+  .preset b { display:block; color:var(--accent); font-weight:normal; font-size:17px; }
+  .preset span { font-size:13px; color:var(--muted); }
+  .preset[aria-pressed="true"] { background:var(--accent); }
+  .preset[aria-pressed="true"] b, .preset[aria-pressed="true"] span { color:#fff; }
+
+  /* Layout */
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:36px; align-items:start; margin-top:30px; }
+  .path-intro { margin:0 0 20px; }
+
+  /* Path */
+  .path { list-style:none; margin:0; padding:0; position:relative; }
+  .journey { position:relative; }
+  .journey::before { content:""; position:absolute; left:19px; top:20px; bottom:20px; width:3px; background:var(--line); border-radius:2px; }
+  .step { position:relative; padding:0 0 28px 62px; }
+  .badge { position:absolute; left:0; top:0; width:42px; height:42px; border-radius:50%; background:#fff; border:3px solid var(--line); color:var(--muted); font:700 16px/36px system-ui, sans-serif; text-align:center; transition:.2s; }
+  .step.on > .badge { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .card { border:1px solid var(--line); border-radius:10px; background:#fff; padding:20px 22px; transition:.2s; }
+  .step.on > .card { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; background:#fffdf9; }
+  .card-head { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+  .card h3 { font-size:23px; line-height:1.25; }
+  .when { font:13px/1.4 system-ui, sans-serif; color:var(--muted); margin-top:4px; }
+  .price { font-size:22px; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink); }
+  .price small { display:block; font:12px/1.3 system-ui, sans-serif; color:var(--muted); text-align:right; }
+  .what { margin:12px 0 8px; }
+  .gets { margin:6px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 22px; font-size:15px; }
+  .gets li { position:relative; padding-left:20px; }
+  .gets li::before { content:"✓"; position:absolute; left:0; color:var(--ok); font-weight:bold; }
+  .gets-title { font:600 12px/1 system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:14px 0 4px; }
+  .card-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed var(--line); }
+  .dep { font:13px/1.4 system-ui, sans-serif; color:var(--muted); }
+  .gentle { font:14px/1.45 system-ui, sans-serif; margin:10px 0 0; padding:9px 12px; background:#fff7e6; border:1px solid #e3c98f; border-radius:6px; }
+
+  /* Switch */
+  .switch { display:inline-flex; align-items:center; gap:10px; cursor:pointer; font:600 14px/1.2 system-ui, sans-serif; user-select:none; }
+  .switch input { position:absolute; opacity:0; width:1px; height:1px; }
+  .track { width:46px; height:26px; border-radius:13px; background:#c9c5bb; position:relative; transition:.2s; flex:none; }
+  .track::after { content:""; position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:.2s; box-shadow:0 1px 2px rgba(0,0,0,.3); }
+  .switch input:checked + .track { background:var(--accent); }
+  .switch input:checked + .track::after { transform:translateX(20px); }
+  .switch input:focus-visible + .track { outline:3px solid #b8892f; outline-offset:2px; }
+
+  /* Screenshots */
+  .shots { display:grid; gap:14px; margin-top:16px; }
+  .shots.site { grid-template-columns:1fr 1fr 118px; align-items:start; }
+  .shots.panel { grid-template-columns:1fr 1fr; }
+  figure { margin:0; min-width:0; }
+  figcaption { font:13px/1.4 system-ui, sans-serif; color:var(--muted); margin-top:6px; }
+  .frame { border:1px solid #cfcbc0; border-radius:8px; overflow:hidden; background:#fff; box-shadow:0 2px 8px rgba(31,36,48,.08); }
+  .frame .bar { display:flex; align-items:center; gap:6px; padding:6px 9px; background:#efece4; border-bottom:1px solid #d9d5ca; font:11px/1 ui-monospace, Consolas, monospace; color:var(--muted); }
+  .dot { width:8px; height:8px; border-radius:50%; background:#c4bfb2; flex:none; }
+  .url { flex:1; min-width:0; background:#fff; border-radius:10px; padding:4px 9px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ex { font:10px/1 system-ui, sans-serif; font-style:italic; white-space:nowrap; }
+  .zoom { display:block; width:100%; padding:0; border:0; background:none; position:relative; }
+  .zoom img { width:100%; height:auto; }
+  .zoom::after { content:"Ampliar"; position:absolute; right:8px; bottom:8px; background:rgba(31,36,48,.82); color:#fff; font:11px/1 system-ui, sans-serif; padding:5px 8px; border-radius:12px; opacity:0; transition:.2s; }
+  .zoom:hover::after, .zoom:focus-visible::after { opacity:1; }
+  .phone { border:5px solid var(--ink); border-radius:16px; overflow:hidden; background:#fff; }
+  .phone img { width:100%; height:230px; object-fit:cover; object-position:top; }
+  .site-note { font:12px/1.4 system-ui, sans-serif; color:var(--muted); margin:8px 0 0; }
+
+  /* Branch (redes) */
+  .branch { position:relative; margin:-6px 0 28px 62px; padding:0 0 0 38px; }
+  .branch::before { content:""; position:absolute; left:-43px; top:-10px; width:81px; height:46px; border-left:3px dashed var(--accent); border-bottom:3px dashed var(--accent); border-bottom-left-radius:24px; opacity:.55; }
+  .branch .tag { position:absolute; left:-40px; top:-34px; font:600 11px/1 system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); background:#fff; padding:3px 6px; }
+  .branch .card { border-style:dashed; border-color:var(--accent); background:var(--soft); }
+  .subhead { font:600 14px/1.3 system-ui, sans-serif; margin:18px 0 8px; }
+  .choices { display:grid; gap:10px; }
+  .opt { display:block; position:relative; border:1px solid var(--line); border-radius:8px; background:#fff; padding:11px 14px 11px 42px; cursor:pointer; transition:.15s; }
+  .opt input { position:absolute; left:14px; top:14px; width:18px; height:18px; margin:0; accent-color:var(--accent); }
+  .opt:has(input:checked) { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; background:#fffdf9; }
+  .opt:has(input:focus-visible) { outline:3px solid #b8892f; outline-offset:2px; }
+  .opt b { font-weight:normal; font-size:16px; }
+  .opt .p { float:right; font-variant-numeric:tabular-nums; white-space:nowrap; margin-left:10px; }
+  .opt small { display:block; font:13px/1.4 system-ui, sans-serif; color:var(--muted); margin-top:2px; }
+  .reel { display:flex; align-items:center; gap:10px; margin:12px 0 0; padding:10px 12px; background:#fff; border:1px solid var(--line); border-radius:8px; font:13px/1.35 system-ui, sans-serif; color:var(--muted); flex-wrap:wrap; }
+  .reel .long { width:92px; height:34px; border-radius:5px; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:11px; flex:none; }
+  .reel .arrow { font-size:20px; color:var(--accent); }
+  .reel .shorts { display:flex; gap:4px; flex:none; }
+  .reel .shorts i { width:15px; height:34px; border-radius:3px; background:#d9c49b; border:1px solid var(--accent); }
+
+  /* Final: care */
+  .care { margin:6px 0 0; }
+  .care h3 { font-size:23px; }
+  .versus { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+  .versus .opt { padding:16px 16px 14px 44px; height:100%; }
+  .versus .opt input { top:19px; }
+  .versus .big { display:block; font-size:21px; margin:2px 0 8px; font-variant-numeric:tabular-nums; }
+  .versus ul { margin:0; padding-left:18px; font:14px/1.5 system-ui, sans-serif; }
+  .versus .ref { font:12.5px/1.4 system-ui, sans-serif; color:var(--muted); margin:8px 0 0; font-style:italic; }
+  .domain { margin:14px 0 0; padding:12px 16px; background:var(--soft); border-left:3px solid var(--accent); font-size:15px; }
+  .none-opt { margin-top:10px; display:flex; }
+  .none-opt .opt { padding-top:8px; padding-bottom:8px; width:100%; }
+  .none-opt .opt input { top:10px; }
+
+  /* Summary */
+  .summary { position:sticky; top:16px; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:8px; background:#fff; padding:16px 18px; font:14px/1.5 system-ui, sans-serif; box-shadow:0 4px 18px rgba(31,36,48,.07); }
+  .summary h2 { font-size:19px; font-family:Georgia, serif; color:var(--accent); }
+  .sum-name { color:var(--muted); font-size:13px; margin:2px 0 8px; }
+  .bar-mobile { display:none; }
+  .ln { display:flex; justify-content:space-between; gap:10px; padding:3px 0; font-variant-numeric:tabular-nums; }
+  .ln span:last-child { white-space:nowrap; }
+  .ln.save { color:var(--ok); font-weight:600; }
+  .ln.total { background:var(--ink); color:#fff; border-radius:4px; padding:8px 10px; margin-top:6px; font-size:16px; }
+  .ln.total.alt { background:var(--soft); color:var(--ink); border:1px solid var(--line); }
+  .summary h3 { font:600 11px/1 system-ui, sans-serif; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:16px 0 4px; }
+  .summary p { margin:4px 0; }
+  .hint { font-size:12.5px; color:var(--muted); }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; border:0; border-radius:6px; padding:11px 14px; font:600 14px/1.2 system-ui, sans-serif; margin-top:14px; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  .btn.wa { background:#1f7a4d; color:#fff; display:inline-block; width:auto; padding:13px 26px; font-size:16px; }
+
+  /* Next steps */
+  .next { margin-top:56px; padding:44px 0; background:var(--soft); border-top:1px solid var(--line); }
+  .next ol { list-style:none; counter-reset:n; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .next li { counter-increment:n; background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; position:relative; padding-top:44px; }
+  .next li::before { content:counter(n); position:absolute; left:18px; top:-14px; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font:700 15px/32px system-ui, sans-serif; text-align:center; }
+  .next li b { display:block; font-weight:normal; font-size:18px; color:var(--accent); margin-bottom:4px; }
+  .next li span { font-size:15px; color:var(--muted); }
+  .cta { margin-top:26px; }
+  .cta .hint { margin-top:10px; display:block; font:13px/1.4 system-ui, sans-serif; }
+
+  footer { padding:28px 0 40px; font-size:14px; color:var(--muted); }
+  footer p { margin:0 0 10px; }
+  footer strong { color:var(--ink); }
+
+  /* Lightbox */
+  .lb { position:fixed; inset:0; background:rgba(20,22,30,.93); z-index:50; display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
+  .lb.open { display:flex; }
+  .lb img { max-width:100%; max-height:calc(100vh - 130px); width:auto; height:auto; border-radius:4px; background:#fff; }
+  .lb p { color:#f3efe6; margin:12px 0 0; font:15px/1.4 system-ui, sans-serif; text-align:center; max-width:760px; }
+  .lb p small { display:block; opacity:.65; margin-top:2px; }
+  .lb button { position:absolute; background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:50%; width:46px; height:46px; font-size:22px; line-height:1; }
+  .lb button:hover { background:rgba(255,255,255,.28); }
+  .lb .prev { left:14px; top:50%; } .lb .next-b { right:14px; top:50%; } .lb .close { right:14px; top:14px; }
+
+  /* Responsive */
+  @media (max-width:1020px) {
+    .layout { grid-template-columns:1fr; }
+    body { padding-bottom:84px; }
+    .summary { position:fixed; left:0; right:0; bottom:0; top:auto; z-index:20; border-radius:14px 14px 0 0; border-top:3px solid var(--accent); max-height:78vh; overflow:auto; padding:10px 16px; }
+    .summary > h2, .summary > .sum-name { display:none; }
+    .summary .body { display:none; }
+    .summary.open .body { display:block; padding-bottom:6px; }
+    .bar-mobile { display:flex; align-items:center; gap:12px; justify-content:space-between; }
+    .bar-mobile .tot { font-size:13px; line-height:1.35; }
+    .bar-mobile .tot b { white-space:nowrap; font-size:15px; font-weight:600; }
+    .bar-mobile button { background:var(--accent); color:#fff; border:0; border-radius:20px; padding:9px 16px; font:600 13px/1 system-ui, sans-serif; white-space:nowrap; }
+  }
+  @media (max-width:760px) {
+    .wrap { padding:0 16px; }
+    .ideas-grid, .next ol, .versus { grid-template-columns:1fr; }
+    .gets { grid-template-columns:1fr; }
+    .shots.site { grid-template-columns:1fr 1fr; }
+    .shots.site .phone-fig { grid-column:1 / -1; max-width:150px; }
+    .shots.panel { grid-template-columns:1fr; }
+    .ex { display:none; }
+    .journey::before { left:15px; }
+    .badge { width:34px; height:34px; font-size:14px; line-height:28px; }
+    .step { padding-left:48px; }
+    .card { padding:16px; }
+    .branch { margin-left:48px; padding-left:22px; }
+    .branch::before { left:-33px; width:55px; }
+    .branch .tag { left:-30px; }
+    .price { font-size:19px; }
+    .h2s { font-size:22px; }
+  }
+  @media (max-width:480px) {
+    .shots.site { grid-template-columns:1fr; }
+    .hero h1 { margin-top:28px; }
+  }
+
+  /* Print */
+  @media print {
+    .presets, .switch, .opt input, .bar-mobile, .lb, .btn, .zoom::after, .gentle, .none-opt, .cta, .hero .chip { display:none !important; }
+    body { font-size:12px; padding:0; }
+    .wrap { max-width:none; padding:0; }
+    .layout { display:block; margin-top:10px; }
+    .summary { position:static; box-shadow:none; max-height:none; overflow:visible; border-radius:0; padding:12px 0 0; break-inside:avoid; }
+    .summary > h2, .summary > .sum-name { display:block; }
+    .summary .body { display:block !important; }
+    .step.off, .opt.off { display:none !important; }
+    .branch.off { display:none !important; }
+    .card, .opt, .idea { break-inside:avoid; box-shadow:none !important; }
+    .shots { grid-template-columns:repeat(4, 1fr) !important; gap:6px; }
+    .shots figcaption { display:none; }
+    .phone img { height:90px; }
+    .ideas-grid { gap:8px; } .ideas { padding-top:12px; }
+    .next { background:none; padding:14px 0; margin-top:14px; }
+    .hero { background:none; padding-bottom:10px; }
+    .hero h1 { margin-top:14px; font-size:28px; }
+    .ln.total { background:none !important; color:#000 !important; border:1px solid #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">~/ayrton.diaz<br>Stark Soft &amp; IA</div>
+      <div class="ui">Propuesta del 11/12/2026 · Para el Pbro. Sebastián Frías</div>
+    </div>
+    <h1>Su camino hacia una presencia digital propia</h1>
+    <p class="promise">Un sitio que genere confianza en las personas que llegan por recomendación, que usted maneja por su cuenta, y redes sociales que acercan a más gente hacia él.</p>
+    <p class="for">Pbro. Sebastián Frías, Abogado Canonista · Propuesta de Ayrton Díaz</p>
+    <span class="chip ui">Usted elige qué incluir en cada paso. El precio se actualiza al instante, a medida que decide.</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="ideas" aria-labelledby="ideas-t">
+    <p class="eyebrow">Antes de empezar</p>
+    <h2 id="ideas-t">Tres ideas que guían todo el camino</h2>
+    <div class="ideas-grid">
+      <div class="idea">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13"/><path d="M30 29c6-1 13 2 13 11"/></svg>
+        <h3>Confianza</h3>
+        <p>Las personas llegan recomendadas por otros y, antes de escribirle, lo buscan. Lo que encuentren debe transmitir seriedad, claridad y cercanía.</p>
+      </div>
+      <div class="idea">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="21" width="30" height="21" rx="3"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><circle cx="24" cy="31" r="3"/><path d="M24 34v3"/></svg>
+        <h3>Autonomía</h3>
+        <p>Usted publica y cambia lo que quiera sin depender de nadie. Su sitio anterior se perdió; ahora el dominio queda registrado a su nombre.</p>
+      </div>
+      <div class="idea">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/><path d="M20 20l11 6-11 6z"/></svg>
+        <h3>Cercanía</h3>
+        <p>Videos cortos y publicaciones en redes lo muestran tal como es y llevan a las personas hacia su sitio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="presets" aria-labelledby="pre-t">
+    <h2 id="pre-t">¿Prefiere partir de un camino ya armado?</h2>
+    <div class="row" role="group" aria-label="Caminos sugeridos">
+      <button class="preset" type="button" data-preset="simple" aria-pressed="false"><b>Empezar simple</b><span>Pasos 1 y 2, y nosotros cuidamos el sitio.</span></button>
+      <button class="preset" type="button" data-preset="completo" aria-pressed="true"><b>El camino completo</b><span>Los 3 pasos, redes con Plan Presencia y cuidado del sitio.</span></button>
+      <button class="preset" type="button" data-preset="autonomia" aria-pressed="false"><b>Total autonomía</b><span>Los 3 pasos y todo queda en sus manos, sin redes.</span></button>
+    </div>
+    <p class="hint ui" style="margin:10px 0 0">Después puede ajustar cualquier detalle. Si lo hace, verá “Camino a medida”.</p>
+  </section>
+
+  <div class="layout">
+    <div>
+      <p class="path-intro muted">Recorra los pasos de arriba hacia abajo. Active el interruptor de cada uno para incluirlo en su camino.</p>
+
+      <div class="journey">
+      <ol class="path">
+        <!-- Paso 1 -->
+        <li class="step" id="step-f0">
+          <span class="badge" aria-hidden="true">1</span>
+          <div class="card">
+            <div class="card-head">
+              <div><p class="eyebrow">Paso 1</p><h3>Identidad</h3><div class="when">Lleva unos días</div></div>
+              <div class="price">$ 110.000<small>pago único</small></div>
+            </div>
+            <p class="what">Es la imagen con la que se le reconoce: un símbolo sencillo, los colores y las letras que usará en todo, para que su sitio y sus redes se vean como una sola cosa.</p>
+            <p class="gets-title">Qué obtiene usted</p>
+            <ul class="gets">
+              <li>Monograma o logo simple</li>
+              <li>Paleta de colores a su gusto</li>
+              <li>Tipografías elegidas</li>
+              <li>Un primer boceto para que lo apruebe</li>
+            </ul>
+            <div class="card-foot"><span class="dep">Si ya tiene una imagen que le gusta, puede omitirlo.</span>
+              <label class="switch"><input type="checkbox" data-k="f0"><span class="track"></span><span>Incluir en mi camino</span></label></div>
+          </div>
+        </li>
+
+        <!-- Paso 2 -->
+        <li class="step" id="step-f1">
+          <span class="badge" aria-hidden="true">2</span>
+          <div class="card">
+            <div class="card-head">
+              <div><p class="eyebrow">Paso 2</p><h3>Sitio informativo</h3><div class="when">Lleva alrededor de una semana</div></div>
+              <div class="price">$ 360.000<small>pago único</small></div>
+            </div>
+            <p class="what">Su carta de presentación en internet: lo que una persona quiere saber antes de contactarlo, explicado con calma y en un solo lugar.</p>
+            <p class="gets-title">Qué obtiene usted</p>
+            <ul class="gets">
+              <li>Quién soy y qué es un canonista</li>
+              <li>Áreas en las que usted asiste</li>
+              <li>Cómo es el proceso, paso a paso</li>
+              <li>Preguntas frecuentes</li>
+              <li>Contacto y botón de WhatsApp</li>
+              <li>Aparece en los buscadores (SEO)</li>
+              <li>Se ve bien en el celular</li>
+            </ul>
+            <div id="shots2" class="shots site"></div>
+            <p class="site-note">Dominio de ejemplo: el definitivo se registra a su nombre.</p>
+            <p class="gentle" id="note-f1" role="status" hidden></p>
+            <div class="card-foot"><span class="dep">Es la base sobre la que se apoya el Paso 3.</span>
+              <label class="switch"><input type="checkbox" data-k="f1"><span class="track"></span><span>Incluir en mi camino</span></label></div>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Rama paralela -->
+      <div class="branch" id="branch">
+        <span class="tag">En paralelo</span>
+        <div class="card">
+          <div class="card-head">
+            <div><p class="eyebrow">Mientras se construye el sitio</p><h3>Redes sociales</h3><div class="when">Se trabaja al mismo tiempo que el sitio</div></div>
+          </div>
+          <p class="what">Las redes son la puerta de entrada: muestran su voz y llevan a las personas hacia su sitio. Primero se ordenan; después puede elegir cuánto contenido mensual desea.</p>
+
+          <p class="subhead">Puesta en marcha <span class="muted">· $ 180.000, pago único</span></p>
+          <ul class="gets">
+            <li>Abrir u ordenar Instagram, Facebook, TikTok y YouTube</li>
+            <li>Ficha de Google Business</li>
+            <li>Plantillas de diseño listas para usar</li>
+          </ul>
+          <div class="card-foot" style="border:0;padding-top:8px;margin-top:6px">
+            <span class="dep">Un solo pago.</span>
+            <label class="switch"><input type="checkbox" data-k="r0"><span class="track"></span><span>Incluir puesta en marcha</span></label>
+          </div>
+
+          <p class="subhead">Contenido mensual</p>
+          <div class="choices" role="radiogroup" aria-label="Plan de contenido mensual">
+            <label class="opt" data-opt="plan:none"><input type="radio" name="plan" value="none"><b>Sin plan por ahora</b><small>Puede sumarlo más adelante.</small></label>
+            <label class="opt" data-opt="plan:presencia"><input type="radio" name="plan" value="presencia"><b>Plan Presencia</b><span class="p">$ 198.000/mes</span><small>3 posteos y 3 historias por semana, programados.</small></label>
+            <label class="opt" data-opt="plan:alcance"><input type="radio" name="plan" value="alcance"><b>Plan Alcance</b><span class="p">$ 337.500/mes</span><small>Todo lo anterior, y además 6 a 7 videos cortos por cada video largo o podcast.</small></label>
+          </div>
+          <div class="reel" aria-label="Ilustración: un video largo se convierte en 6 o 7 videos cortos">
+            <span class="long">1 video largo</span><span class="arrow" aria-hidden="true">→</span>
+            <span class="shorts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span>6 a 7 videos cortos para sus redes</span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="path" start="3" style="margin-top:0">
+        <!-- Paso 3 -->
+        <li class="step" id="step-f2">
+          <span class="badge" aria-hidden="true">3</span>
+          <div class="card">
+            <div class="card-head">
+              <div><p class="eyebrow">Paso 3</p><h3>Sistema autogestionable</h3><div class="when">Lleva de 3 a 4 semanas, sobre el sitio del Paso 2</div></div>
+              <div class="price">$ 1.250.000<small>pago único</small></div>
+            </div>
+            <p class="what">Su sitio se vuelve suyo: un panel privado, con usuario y contraseña, desde donde usted escribe, programa y responde, sin pedirle nada a nadie.</p>
+            <p class="gets-title">Qué obtiene usted</p>
+            <ul class="gets">
+              <li>Panel privado con usuario y contraseña</li>
+              <li>Escribir y programar artículos</li>
+              <li>Newsletter para quienes se suscriben</li>
+              <li>Bandeja de consultas con seguimiento</li>
+              <li>Colaboradores con permisos a medida</li>
+              <li>Cambiar textos, logo y colores</li>
+              <li>Métricas simples de visitas</li>
+              <li>Copias de respaldo</li>
+            </ul>
+            <div id="shots3" class="shots panel"></div>
+            <p class="gentle" id="note-f2" role="status" hidden></p>
+            <div class="card-foot"><span class="dep">Requiere el Paso 2: se construye sobre ese sitio.</span>
+              <label class="switch"><input type="checkbox" data-k="f2"><span class="track"></span><span>Incluir en mi camino</span></label></div>
+          </div>
+        </li>
+      </ol>
+      </div>
+
+      <section class="care" style="margin-top:8px" aria-labelledby="care-t">
+        <p class="eyebrow">Al final del camino</p>
+        <h3 id="care-t">¿Quién cuida el sitio?</h3>
+        <p class="muted" style="margin:6px 0 0">Un sitio necesita alojamiento, seguridad y copias. Usted decide quién se ocupa.</p>
+        <div class="versus" role="radiogroup" aria-label="Quién cuida el sitio">
+          <label class="opt" data-opt="infra:A"><input type="radio" name="infra" value="A">
+            <b>A. Lo cuido yo por usted</b><span class="big">$ 35.000 <small class="muted ui" style="font-size:13px">por mes</small></span>
+            <ul><li>Alojamiento, dominio y seguridad incluidos</li><li>Copias de respaldo y monitoreo</li><li>Hasta 2 h por mes de cambios</li><li>Usted no se ocupa de nada técnico</li></ul></label>
+          <label class="opt" data-opt="infra:B"><input type="radio" name="infra" value="B">
+            <b>B. Queda todo en sus manos</b><span class="big">$ 80.000 <small class="muted ui" style="font-size:13px">pago único</small></span>
+            <ul><li>Entrega completa de accesos y archivos</li><li>Manual de uso y 1 h de capacitación</li><li>Sin cuota mensual conmigo</li><li>Máxima independencia</li></ul>
+            <p class="ref">Referencia, no suma: el alojamiento queda a su cargo, aprox. $ 13.000 a $ 20.000 por mes.</p></label>
+        </div>
+        <div class="none-opt"><label class="opt" data-opt="infra:none"><input type="radio" name="infra" value="none"><b>Todavía no lo he decidido</b></label></div>
+        <p class="domain"><b>En ambas opciones, el dominio queda a su nombre.</b></p>
+      </section>
+    </div>
+
+    <aside class="summary" id="summary" aria-label="Resumen de su camino">
+      <div class="bar-mobile">
+        <div class="tot"><span id="barName" class="muted"></span><br>Inicial <b id="barIni"></b> · Mensual <b id="barMen"></b></div>
+        <button type="button" id="toggleSum" aria-expanded="false" aria-controls="sumBody">Ver detalle</button>
+      </div>
+      <h2>Su resumen</h2>
+      <div class="sum-name" id="presetName"></div>
+      <div class="body" id="sumBody">
+        <h3>Inversión inicial</h3>
+        <div id="lines"></div>
+        <div class="ln total"><span>Total inicial</span><span id="sumInicial"></span></div>
+        <h3>Cada mes</h3>
+        <div id="mlines"></div>
+        <div class="ln total alt"><span>Total mensual</span><span id="sumMensual"></span></div>
+        <h3>Cuánto demora</h3>
+        <p id="eta"></p>
+        <h3>Cómo se paga</h3>
+        <div id="pay"></div>
+        <button class="btn primary" type="button" id="printBtn">Imprimir / guardar PDF</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section class="next" aria-labelledby="next-t">
+  <div class="wrap">
+    <p class="eyebrow">Y ahora</p>
+    <h2 id="next-t">¿Cómo seguimos?</h2>
+    <ol>
+      <li><b>Confirma el camino</b><span>Me avisa qué pasos eligió. Puede escribirme por WhatsApp desde aquí.</span></li>
+      <li><b>Una reunión de 30 minutos</b><span>Conversamos sobre colores, secciones, su biografía y las fotos que desee usar.</span></li>
+      <li><b>Primer boceto en pocos días</b><span>Usted lo ve, opina y ajustamos hasta que quede conforme.</span></li>
+    </ol>
+    <div class="cta">
+      <a class="btn wa" id="waBtn" href="https://wa.me/543874864867" target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+      <span class="hint">El mensaje ya incluye el camino que usted eligió.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Valores en pesos argentinos, fijos durante 15 días. Los servicios mensuales se actualizan cada 3 meses.</b></p>
+    <p><strong>Ayrton Díaz</strong> — Ingeniero Informático · Desarrollador Fullstack · Fundador de Stark Soft &amp; IA · Salta, Argentina<br>
+    WhatsApp +54 387 486 4867 · ayrtondiazsalta@hotmail.com · ayrtondiaz.github.io/portfolio</p>
+    <p><a href="presupuesto.html">Ver la propuesta formal en formato PDF</a></p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" aria-hidden="true">
+  <button type="button" class="close" id="lbClose" aria-label="Cerrar">×</button>
+  <button type="button" class="prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+  <button type="button" class="next-b" id="lbNext" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var money = function (n) { return '$ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+
+  /* ---------- Datos ---------- */
+  var PRICE = { f0:110000, f1:360000, f2:1250000, r0:180000, presencia:198000, alcance:337500, A:35000, B:80000 };
+  var LABEL = { f0:'Paso 1 · Identidad', f1:'Paso 2 · Sitio informativo', f2:'Paso 3 · Sistema autogestionable', r0:'Redes: puesta en marcha',
+                presencia:'Plan Presencia', alcance:'Plan Alcance', A:'Cuidado del sitio (opción A)', B:'Sitio en sus manos (opción B)' };
+  var PRESETS = {
+    simple:    { name:'Empezar simple',    s:{ f0:1, f1:1, f2:0, r0:0, plan:'none',      infra:'A' } },
+    completo:  { name:'El camino completo', s:{ f0:1, f1:1, f2:1, r0:1, plan:'presencia', infra:'A' } },
+    autonomia: { name:'Total autonomía',   s:{ f0:1, f1:1, f2:1, r0:0, plan:'none',      infra:'B' } }
+  };
+  var sel = {}, preset = 'completo';
+
+  /* ---------- Capturas ---------- */
+  var SHOTS = {
+    inicio:  { kind:'site',  src:'capturas/sitio-inicio.jpg',  alt:'Página de inicio del sitio informativo, con su presentación y un botón de contacto', cap:'Así lo ve quien llega recomendado' },
+    areas:   { kind:'site',  src:'capturas/sitio-areas.jpg',   alt:'Sección del sitio con las áreas de actuación y una explicación de cómo es el proceso', cap:'Las áreas y el proceso, explicados con calma' },
+    celular: { kind:'phone', src:'capturas/sitio-celular.jpg', alt:'El sitio visto en un teléfono celular', cap:'Y también se ve bien en el celular' },
+    pinicio: { kind:'panel', src:'capturas/panel-inicio.jpg',  alt:'Panel de administración con visitas, suscriptores y consultas recibidas', cap:'Su tablero: visitas, suscriptores y consultas de un vistazo' },
+    peditor: { kind:'panel', src:'capturas/panel-editor.jpg',  alt:'Editor de artículos con vista previa en vivo', cap:'Así escribe y programa un artículo, sin depender de nadie' },
+    pcons:   { kind:'panel', src:'capturas/panel-consultas.jpg', alt:'Bandeja de consultas recibidas desde el sitio, con seguimiento de cada una', cap:'Cada consulta ordenada, para que ninguna se pierda' },
+    pnews:   { kind:'panel', src:'capturas/panel-newsletter.jpg', alt:'Lista de suscriptores y envío del newsletter', cap:'Envía su newsletter a quienes desean leerlo' }
+  };
+  function shotHtml(s) {
+    var img = '<img src="' + s.src + '" alt="' + s.alt + '" loading="lazy">';
+    var btn = function (inner) { return '<button type="button" class="zoom" data-zoom aria-label="Ampliar: ' + s.cap + '">' + inner + '</button>'; };
+    if (s.kind === 'phone') return '<figure class="phone-fig"><div class="phone">' + btn(img) + '</div><figcaption>' + s.cap + '</figcaption></figure>';
+    var url = s.kind === 'site' ? 'sebastianfrias.com.ar' : 'sebastianfrias.com.ar/panel';
+    var ex = s.kind === 'site' ? '<span class="ex">dominio de ejemplo</span>' : '';
+    return '<figure><div class="frame"><div class="bar" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">' + url + '</span>' + ex + '</div>' + btn(img) + '</div><figcaption>' + s.cap + '</figcaption></figure>';
+  }
+  $('#shots2').innerHTML = ['inicio', 'areas', 'celular'].map(function (k) { return shotHtml(SHOTS[k]); }).join('');
+  $('#shots3').innerHTML = ['pinicio', 'peditor', 'pcons', 'pnews'].map(function (k) { return shotHtml(SHOTS[k]); }).join('');
+
+  /* ---------- Lightbox ---------- */
+  var lb = $('#lb'), gallery = [], cur = 0, lastFocus = null;
+  function openLb(i) {
+    gallery = $$('[data-zoom]');
+    cur = (i + gallery.length) % gallery.length;
+    var img = gallery[cur].querySelector('img');
+    $('#lbImg').src = img.currentSrc || img.src;
+    $('#lbImg').alt = img.alt;
+    $('#lbCap').innerHTML = gallery[cur].closest('figure').querySelector('figcaption').textContent + '<small>' + (cur + 1) + ' de ' + gallery.length + '</small>';
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+  }
+  function closeLb() {
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var z = e.target.closest('[data-zoom]');
+    if (z) { lastFocus = z; openLb($$('[data-zoom]').indexOf(z)); $('#lbClose').focus(); }
+  });
+  $('#lbClose').addEventListener('click', closeLb);
+  $('#lbPrev').addEventListener('click', function () { openLb(cur - 1); });
+  $('#lbNext').addEventListener('click', function () { openLb(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') openLb(cur - 1);
+    else if (e.key === 'ArrowRight') openLb(cur + 1);
+    else if (e.key === 'Tab') {   // mantiene el foco dentro del visor
+      var f = [$('#lbClose'), $('#lbPrev'), $('#lbNext')], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? 2 : 1)) % 3].focus();
+    }
+  });
+
+  /* ---------- Lógica de selección ---------- */
+  var noteTimers = {};
+  function note(id, msg) {
+    var el = $('#' + id); el.textContent = msg; el.hidden = false;
+    clearTimeout(noteTimers[id]); noteTimers[id] = setTimeout(function () { el.hidden = true; }, 9000);
+  }
+  function setStep(k, on) {
+    sel[k] = on ? 1 : 0;
+    if (k === 'f2' && on && !sel.f1) { sel.f1 = 1; note('note-f2', 'El sistema se construye sobre el sitio informativo, por eso incluimos también el Paso 2.'); }
+    if (k === 'f1' && !on && sel.f2) { sel.f2 = 0; note('note-f1', 'Como el Paso 3 se apoya en este sitio, también lo quitamos de su camino. Si lo desea, puede volver a activarlo.'); }
+  }
+  function applyPreset(name) {
+    preset = name; sel = JSON.parse(JSON.stringify(PRESETS[name].s));
+    ['note-f1', 'note-f2'].forEach(function (id) { $('#' + id).hidden = true; });
+    render();
+  }
+
+  function etaText() {
+    var p = [];
+    if (sel.f2) p.push('Su sitio informativo, en aproximadamente 1 a 2 semanas; el sistema completo, en 4 a 6 semanas.');
+    else if (sel.f1) p.push('Su sitio informativo, en aproximadamente 1 a 2 semanas.');
+    else if (sel.f0) p.push('Su identidad visual, en unos pocos días.');
+    if (sel.r0 || sel.plan !== 'none') p.push('Las redes se trabajan en paralelo, desde el comienzo.');
+    return p.length ? p.join(' ') + ' <span class="hint">Los tiempos cuentan desde que recibo su biografía, fotos y preferencias.</span>' : '<span class="hint">Elija un paso para ver cuánto demora.</span>';
+  }
+  function payText() {
+    var out = [];
+    if (sel.f0 || sel.f1) out.push('<p><b>Pasos 1 y 2:</b> la mitad al empezar y la otra mitad al entregar.</p>');
+    if (sel.f2) out.push('<p><b>Paso 3:</b> 40 % al empezar, 30 % con el panel funcionando y 30 % al entregar.</p>');
+    if (sel.r0 || sel.infra === 'B') out.push('<p><b>Puesta en marcha de redes' + (sel.infra === 'B' ? ' y opción B' : '') + ':</b> pago único, a convenir.</p>');
+    if (sel.plan !== 'none' || sel.infra === 'A') out.push('<p><b>Mensuales:</b> por adelantado, del 1 al 10 de cada mes.</p>');
+    return out.length ? out.join('') : '<span class="hint">Se explica según lo que usted elija.</span>';
+  }
+
+  function render() {
+    var f = sel.f0 && sel.f1 && sel.f2;
+    var steps = ['f0', 'f1', 'f2'].filter(function (k) { return sel[k]; });
+    var sub = steps.reduce(function (a, k) { return a + PRICE[k]; }, 0);
+    var disc = f ? sub * 0.1 : 0;
+    var one = steps.slice();
+    if (sel.r0) one.push('r0');
+    if (sel.infra === 'B') one.push('B');
+    var oneSum = one.reduce(function (a, k) { return a + PRICE[k]; }, 0) - disc;
+    var mon = [];
+    if (sel.plan !== 'none') mon.push(sel.plan);
+    if (sel.infra === 'A') mon.push('A');
+    var monSum = mon.reduce(function (a, k) { return a + PRICE[k]; }, 0);
+
+    // tarjetas y controles
+    ['f0', 'f1', 'f2'].forEach(function (k) {
+      $('#step-' + k).classList.toggle('on', !!sel[k]); $('#step-' + k).classList.toggle('off', !sel[k]);
+      document.querySelector('input[data-k="' + k + '"]').checked = !!sel[k];
+    });
+    document.querySelector('input[data-k="r0"]').checked = !!sel.r0;
+    $('#branch').classList.toggle('off', !sel.r0 && sel.plan === 'none');
+    $$('input[type=radio]').forEach(function (r) { r.checked = sel[r.name] === r.value; });
+    $$('[data-opt]').forEach(function (l) {
+      var p = l.dataset.opt.split(':'); l.classList.toggle('off', sel[p[0]] !== p[1]);
+    });
+    $$('.preset').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.preset === preset)); });
+
+    var name = preset === 'custom' ? 'Camino a medida' : PRESETS[preset].name;
+    $('#presetName').textContent = 'Su camino: ' + name;
+    $('#barName').textContent = name;
+
+    // resumen
+    var h = '';
+    one.forEach(function (k) { h += '<div class="ln"><span>' + LABEL[k] + '</span><span>' + money(PRICE[k]) + '</span></div>'; });
+    if (!one.length) h = '<span class="hint">Todavía no eligió nada.</span>';
+    if (f) h += '<div class="ln save"><span>Ahorro por elegir los 3 pasos juntos (10 %)</span><span>− ' + money(disc) + '</span></div>';
+    else if (sel.f0 || sel.f1 || sel.f2) h += '<p class="hint">Si incluye los Pasos 1, 2 y 3, se descuenta el 10 % sobre ellos (' + money(1720000 * 0.1) + ').</p>';
+    $('#lines').innerHTML = h;
+    $('#sumInicial').textContent = money(oneSum);
+    var m = '';
+    mon.forEach(function (k) { m += '<div class="ln"><span>' + LABEL[k] + '</span><span>' + money(PRICE[k]) + '</span></div>'; });
+    if (!mon.length) m = '<span class="hint">Sin cuotas mensuales.</span>';
+    if (sel.infra === 'B') m += '<p class="hint">Referencia, no suma: alojamiento a su cargo, aprox. $ 13.000 a $ 20.000 por mes.</p>';
+    $('#mlines').innerHTML = m;
+    $('#sumMensual').textContent = money(monSum);
+    $('#barIni').textContent = money(oneSum); $('#barMen').textContent = money(monSum);
+    $('#eta').innerHTML = etaText();
+    $('#pay').innerHTML = payText();
+
+    // WhatsApp
+    var items = one.concat(mon).map(function (k) { return LABEL[k]; }).join(', ') || 'sin elementos todavía';
+    var msg = 'Hola Ayrton, vi la propuesta y quisiera avanzar con el camino: ' + name + ' (' + items + '). Inversión inicial: ' + money(oneSum) + '; mensual: ' + money(monSum) + '.';
+    $('#waBtn').href = 'https://wa.me/543874864867?text=' + encodeURIComponent(msg);
+  }
+
+  /* ---------- Eventos ---------- */
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches('input[data-k]')) {
+      preset = 'custom';
+      if (t.dataset.k === 'r0') sel.r0 = t.checked ? 1 : 0; else setStep(t.dataset.k, t.checked);
+      render();
+    } else if (t.matches('input[type=radio]')) { preset = 'custom'; sel[t.name] = t.value; render(); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-preset]');
+    if (b) applyPreset(b.dataset.preset);
+  });
+  $('#printBtn').addEventListener('click', function () { window.print(); });
+  $('#toggleSum').addEventListener('click', function () {
+    var open = $('#summary').classList.toggle('open');
+    this.setAttribute('aria-expanded', String(open)); this.textContent = open ? 'Ocultar' : 'Ver detalle';
+  });
+
+  applyPreset('completo');
+})();
+</script>
+</body>
+</html>
